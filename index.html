@@ -2,936 +2,318 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Cyber X Robots | Drone Hardware & Integrated Solutions</title>
-
-  <meta name="description" content="Cyber X Robots provides drone flight controllers, GNSS modules, power systems and essential hardware for drone development and integration.">
-
-  <meta name="keywords" content="drone flight controller, drone hardware, GNSS modules, UAV components, drone integration solutions">
-
-  <meta name="author" content="Cyber X Robots">
-
-  <style>
-    :root {
-      --navy: #142b43;
-      --blue: #1674a5;
-      --cyan: #19a6bd;
-      --dark: #263747;
-      --gray: #647484;
-      --light: #f3f6f8;
-      --white: #ffffff;
-      --border: #e1e7ec;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--dark);
-      background: var(--white);
-      line-height: 1.7;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .container {
-      width: 86%;
-      max-width: 1200px;
-      margin: auto;
-    }
-
-    /* Navigation */
-
-    header {
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .navbar {
-      min-height: 82px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 25px;
-    }
-
-    .logo {
-      font-size: 23px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: var(--navy);
-      white-space: nowrap;
-    }
-
-    .logo span {
-      color: var(--blue);
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 27px;
-    }
-
-    nav a {
-      color: #425466;
-      font-size: 14px;
-      font-weight: 600;
-      transition: color .2s;
-    }
-
-    nav a:hover {
-      color: var(--blue);
-    }
-
-    .nav-contact {
-      background: var(--navy);
-      color: white !important;
-      padding: 11px 19px;
-      border-radius: 4px;
-    }
-
-    /* Hero */
-
-    .hero {
-      background: linear-gradient(120deg, #f3f7fa 0%, #ffffff 65%);
-      padding: 100px 0 95px;
-      overflow: hidden;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 55px;
-      align-items: center;
-    }
-
-    .eyebrow {
-      color: var(--blue);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-
-    h1 {
-      color: var(--navy);
-      font-size: clamp(40px, 5.5vw, 66px);
-      line-height: 1.12;
-      letter-spacing: -2px;
-      margin-bottom: 25px;
-    }
-
-    h1 span {
-      color: var(--blue);
-    }
-
-    .hero-description {
-      max-width: 570px;
-      color: var(--gray);
-      font-size: 17px;
-      margin-bottom: 32px;
-    }
-
-    .button {
-      display: inline-block;
-      padding: 14px 25px;
-      border-radius: 4px;
-      background: var(--blue);
-      color: white;
-      font-size: 14px;
-      font-weight: 700;
-      transition: .2s;
-    }
-
-    .button:hover {
-      background: var(--navy);
-      transform: translateY(-2px);
-    }
-
-    .button-outline {
-      display: inline-block;
-      padding: 13px 23px;
-      border: 1px solid #aab8c4;
-      color: var(--navy);
-      border-radius: 4px;
-      font-size: 14px;
-      font-weight: 700;
-      margin-left: 10px;
-    }
-
-    .hero-visual {
-      min-height: 340px;
-      background: var(--navy);
-      border-radius: 8px;
-      padding: 35px;
-      color: white;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-    }
-
-    .hero-visual::before {
-      content: "";
-      position: absolute;
-      width: 310px;
-      height: 310px;
-      border: 1px solid rgba(255,255,255,.13);
-      border-radius: 50%;
-      right: -80px;
-      top: -85px;
-    }
-
-    .hero-visual::after {
-      content: "";
-      position: absolute;
-      width: 220px;
-      height: 220px;
-      border: 1px solid rgba(255,255,255,.13);
-      border-radius: 50%;
-      right: -35px;
-      top: -40px;
-    }
-
-    .visual-label {
-      position: relative;
-      z-index: 1;
-      font-size: 11px;
-      color: #8ed5e5;
-      letter-spacing: 2px;
-      font-weight: 700;
-    }
-
-    .visual-title {
-      position: relative;
-      z-index: 1;
-      font-size: 30px;
-      line-height: 1.25;
-      font-weight: 700;
-      max-width: 330px;
-    }
-
-    .visual-grid {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .visual-item {
-      background: rgba(255,255,255,.09);
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 5px;
-      padding: 13px;
-      font-size: 12px;
-      color: #e2edf5;
-    }
-
-    .visual-item strong {
-      display: block;
-      color: #63d0df;
-      font-size: 15px;
-      margin-bottom: 3px;
-    }
-
-    /* Intro strip */
-
-    .intro-strip {
-      background: var(--navy);
-      color: white;
-      padding: 25px 0;
-    }
-
-    .strip-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 25px;
-    }
-
-    .strip-item {
-      text-align: center;
-      font-size: 14px;
-      font-weight: 600;
-      color: #e1ebf3;
-    }
-
-    .strip-item span {
-      color: #6bd0df;
-      margin-right: 8px;
-    }
-
-    /* General sections */
-
-    section.content-section {
-      padding: 85px 0;
-    }
-
-    .section-heading {
-      max-width: 720px;
-      margin-bottom: 42px;
-    }
-
-    .section-heading h2 {
-      font-size: clamp(29px, 4vw, 40px);
-      color: var(--navy);
-      line-height: 1.2;
-      margin-bottom: 15px;
-    }
-
-    .section-heading p {
-      color: var(--gray);
-      font-size: 15px;
-    }
-
-    /* Products */
-
-    .products-section {
-      background: var(--light);
-    }
-
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
-    .product-card {
-      background: white;
-      padding: 28px 23px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      transition: .25s;
-    }
-
-    .product-card:hover {
-      border-color: var(--blue);
-      transform: translateY(-5px);
-      box-shadow: 0 12px 30px rgba(20,43,67,.07);
-    }
-
-    .product-number {
-      font-size: 13px;
-      color: var(--cyan);
-      font-weight: 800;
-      letter-spacing: 2px;
-      margin-bottom: 28px;
-    }
-
-    .product-card h3 {
-      color: var(--navy);
-      font-size: 19px;
-      margin-bottom: 12px;
-    }
-
-    .product-card p {
-      color: var(--gray);
-      font-size: 13px;
-    }
-
-    .product-link {
-      display: inline-block;
-      color: var(--blue);
-      font-size: 13px;
-      font-weight: 700;
-      margin-top: 22px;
-    }
-
-    /* Solutions */
-
-    .solutions-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 45px;
-      align-items: center;
-    }
-
-    .solutions-copy h2 {
-      color: var(--navy);
-      font-size: 37px;
-      line-height: 1.2;
-      margin-bottom: 20px;
-    }
-
-    .solutions-copy p {
-      color: var(--gray);
-      margin-bottom: 18px;
-      font-size: 15px;
-    }
-
-    .solution-list {
-      display: grid;
-      gap: 15px;
-    }
-
-    .solution-item {
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-      padding: 18px;
-      background: var(--light);
-      border-left: 3px solid var(--blue);
-    }
-
-    .solution-item strong {
-      display: block;
-      color: var(--navy);
-      margin-bottom: 4px;
-    }
-
-    .solution-item p {
-      color: var(--gray);
-      font-size: 13px;
-    }
-
-    .solution-index {
-      color: var(--blue);
-      font-size: 18px;
-      font-weight: 800;
-    }
-
-    /* Applications */
-
-    .applications {
-      background: var(--light);
-    }
-
-    .application-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-
-    .application-card {
-      padding: 26px 20px;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 5px;
-    }
-
-    .application-card h3 {
-      color: var(--navy);
-      font-size: 17px;
-      margin-bottom: 8px;
-    }
-
-    .application-card p {
-      font-size: 13px;
-      color: var(--gray);
-    }
-
-    /* About */
-
-    .about-section {
-      background: white;
-    }
-
-    .about-box {
-      background: #f3f7fa;
-      border-radius: 7px;
-      padding: 45px;
-      border-left: 4px solid var(--blue);
-    }
-
-    .about-box h2 {
-      color: var(--navy);
-      font-size: 34px;
-      margin-bottom: 18px;
-    }
-
-    .about-box p {
-      color: var(--gray);
-      max-width: 850px;
-      font-size: 15px;
-    }
-
-    /* Contact */
-
-    .contact-section {
-      background: var(--navy);
-      color: white;
-      text-align: center;
-    }
-
-    .contact-section h2 {
-      font-size: clamp(30px, 4vw, 43px);
-      margin-bottom: 15px;
-    }
-
-    .contact-section p {
-      color: #c1d0dd;
-      max-width: 620px;
-      margin: 0 auto 28px;
-      font-size: 15px;
-    }
-
-    .contact-section .button {
-      background: #21b1c7;
-      color: #092237;
-    }
-
-    .contact-email {
-      display: block;
-      margin-top: 18px;
-      color: #a9dce5;
-      font-size: 14px;
-    }
-
-    /* Footer */
-
-    footer {
-      background: #0d1e30;
-      padding: 27px 0;
-      color: #a9b8c6;
-      font-size: 12px;
-    }
-
-    .footer-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
-
-    .footer-brand {
-      color: white;
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    /* Responsive */
-
-    @media(max-width: 900px) {
-      .hero-grid,
-      .solutions-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .product-grid,
-      .application-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .hero-visual {
-        min-height: 300px;
-      }
-    }
-
-    @media(max-width: 650px) {
-      .container {
-        width: 90%;
-      }
-
-      .navbar {
-        padding: 16px 0;
-        flex-direction: column;
-        gap: 15px;
-      }
-
-      nav {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 14px;
-      }
-
-      nav a {
-        font-size: 12px;
-      }
-
-      .hero {
-        padding: 65px 0;
-      }
-
-      .hero-grid {
-        gap: 35px;
-      }
-
-      .hero-visual {
-        padding: 25px;
-        min-height: 290px;
-      }
-
-      .product-grid,
-      .application-grid,
-      .strip-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .strip-grid {
-        gap: 14px;
-      }
-
-      section.content-section {
-        padding: 60px 0;
-      }
-
-      .button-outline {
-        margin: 12px 0 0;
-      }
-
-      .about-box {
-        padding: 28px;
-      }
-
-      .footer-content {
-        flex-direction: column;
-        text-align: center;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber X Robots | Drone Hardware & Solutions</title>
+<meta name="description" content="Cyber X Robots provides drone flight control hardware, GPS and GNSS modules, power systems and practical hardware solutions.">
+<meta name="keywords" content="drone flight controller, open source flight controller, drone hardware, GNSS module, UAV components">
+<link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
-<header>
-  <div class="container navbar">
-    <a href="#home" class="logo">
-      CYBER X <span>ROBOTS</span>
+<div class="topbar">
+  <div class="container">
+    <span>Drone Hardware · Flight Control · Integration</span>
+    <span>Global Business Inquiries</span>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container nav">
+
+    <a class="brand" href="index.html">
+      <span class="logo">CX</span>
+      <span>
+        CYBER X ROBOTS
+        <small>FLIGHT HARDWARE & SOLUTIONS</small>
+      </span>
     </a>
 
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#products">Products</a>
-      <a href="#solutions">Solutions</a>
-      <a href="#applications">Applications</a>
-      <a href="#about">About</a>
-      <a href="#contact" class="nav-contact">Contact Us</a>
+    <nav class="nav-links">
+      <a class="active" href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="solutions.html">Solutions</a>
+      <a href="applications.html">Applications</a>
+      <a href="blog.html">Blog</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
     </nav>
+
+    <a class="nav-button" href="contact.html">Contact Us ↗</a>
+
   </div>
 </header>
 
 <main>
 
-  <!-- Hero -->
+<!-- HERO -->
 
-  <section class="hero" id="home">
-    <div class="container hero-grid">
+<section class="hero">
+  <div class="container">
 
-      <div>
-        <div class="eyebrow">
-          DRONE HARDWARE · TECHNOLOGY · INTEGRATION
-        </div>
+    <p class="eyebrow">Drone Hardware · Engineering · Integration</p>
 
-        <h1>
-          Engineering the
-          <span>Future of Flight.</span>
-        </h1>
+    <h1>Engineering the Future of Flight.</h1>
 
-        <p class="hero-description">
-          From flight control hardware to essential drone components,
-          Cyber X Robots helps developers, integrators and businesses
-          build the hardware foundation for their next project.
-        </p>
+    <p>
+      Flight control hardware and practical drone solutions
+      for developers, system integrators and businesses
+      building the next generation of aerial technology.
+    </p>
 
-        <a href="#products" class="button">
-          Explore Our Products →
-        </a>
-
-        <a href="#contact" class="button-outline">
-          Talk to Our Team
-        </a>
-      </div>
-
-      <div class="hero-visual">
-        <div class="visual-label">
-          ENGINEERED FOR DRONE DEVELOPMENT
-        </div>
-
-        <div class="visual-title">
-          The Hardware Behind Your Next Project.
-        </div>
-
-        <div class="visual-grid">
-          <div class="visual-item">
-            <strong>01</strong>
-            Flight Control
-          </div>
-
-          <div class="visual-item">
-            <strong>02</strong>
-            Navigation
-          </div>
-
-          <div class="visual-item">
-            <strong>03</strong>
-            Power Systems
-          </div>
-
-          <div class="visual-item">
-            <strong>04</strong>
-            Integration
-          </div>
-        </div>
-      </div>
-
+    <div class="hero-actions">
+      <a class="btn" href="products.html">Explore Products ↗</a>
+      <a class="btn-outline" href="contact.html">Discuss Your Project</a>
     </div>
-  </section>
 
-  <!-- Brand positioning -->
-
-  <div class="intro-strip">
-    <div class="container strip-grid">
-      <div class="strip-item">
-        <span>●</span> Drone Flight Control Hardware
-      </div>
-
-      <div class="strip-item">
-        <span>●</span> Essential Electronic Components
-      </div>
-
-      <div class="strip-item">
-        <span>●</span> Hardware Integration Solutions
-      </div>
-    </div>
   </div>
+</section>
 
-  <!-- Products -->
+<!-- PRODUCTS -->
 
-  <section class="content-section products-section" id="products">
-    <div class="container">
+<section class="section">
+  <div class="container">
 
-      <div class="section-heading">
-        <div class="eyebrow">WHAT WE OFFER</div>
-        <h2>Hardware for Every Stage of Drone Development.</h2>
+    <p class="eyebrow">Our Products</p>
+
+    <h2 class="section-title">Hardware That Powers Your Drone Projects.</h2>
+
+    <p class="section-desc">
+      Explore our core drone hardware categories,
+      designed to support different development
+      and integration requirements.
+    </p>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-icon">⌁</div>
+        <h3>Flight Controllers</h3>
         <p>
-          Explore essential hardware platforms and components
-          designed to support different drone development
-          and integration requirements.
+          Open-source flight control hardware platforms
+          for drone development and integration.
+        </p>
+        <a class="card-link" href="products.html">Explore Products →</a>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">◎</div>
+        <h3>GPS & GNSS Modules</h3>
+        <p>
+          Positioning and navigation hardware
+          for different drone configurations.
+        </p>
+        <a class="card-link" href="products.html">Explore Products →</a>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">ϟ</div>
+        <h3>Power Systems</h3>
+        <p>
+          Power modules and supporting hardware
+          for drone platforms.
+        </p>
+        <a class="card-link" href="products.html">Explore Products →</a>
+      </div>
+
+    </div>
+
+    <p style="margin-top:25px">
+      <a class="card-link" href="products.html">View All Product Categories →</a>
+    </p>
+
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+
+<section class="section section-light">
+  <div class="container">
+
+    <p class="eyebrow">What We Do</p>
+
+    <h2 class="section-title">More Than Individual Components.</h2>
+
+    <p class="section-desc">
+      We focus on hardware selection, system compatibility
+      and project-based drone hardware discussions.
+    </p>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-icon">⌘</div>
+        <h3>Hardware Selection</h3>
+        <p>
+          Explore suitable hardware options
+          based on your project requirements.
         </p>
       </div>
 
-      <div class="product-grid">
-
-        <div class="product-card">
-          <div class="product-number">01 / CONTROL</div>
-          <h3>Flight Controllers</h3>
-          <p>
-            Flight control hardware platforms for
-            professional drone development and system integration.
-          </p>
-          <a href="mailto:liuyulia22@gmail.com?subject=Flight%20Controller%20Inquiry"
-             class="product-link">Ask About Flight Controllers →</a>
-        </div>
-
-        <div class="product-card">
-          <div class="product-number">02 / NAVIGATION</div>
-          <h3>GPS & GNSS Modules</h3>
-          <p>
-            Positioning and navigation components
-            for different drone system requirements.
-          </p>
-          <a href="mailto:liuyulia22@gmail.com?subject=GNSS%20Module%20Inquiry"
-             class="product-link">Ask About GNSS Modules →</a>
-        </div>
-
-        <div class="product-card">
-          <div class="product-number">03 / POWER</div>
-          <h3>Power Systems</h3>
-          <p>
-            Power monitoring, distribution and
-            supporting electronic components.
-          </p>
-          <a href="mailto:liuyulia22@gmail.com?subject=Power%20System%20Inquiry"
-             class="product-link">Ask About Power Systems →</a>
-        </div>
-
-        <div class="product-card">
-          <div class="product-number">04 / COMPONENTS</div>
-          <h3>Drone Accessories</h3>
-          <p>
-            Essential hardware and accessories
-            for drone assembly and integration.
-          </p>
-          <a href="mailto:liuyulia22@gmail.com?subject=Drone%20Components%20Inquiry"
-             class="product-link">Ask About Components →</a>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Solutions -->
-
-  <section class="content-section" id="solutions">
-    <div class="container solutions-grid">
-
-      <div class="solutions-copy">
-        <div class="eyebrow">OUR APPROACH</div>
-
-        <h2>
-          More Than Individual Components.
-          A Hardware Partner for Your Project.
-        </h2>
-
+      <div class="card">
+        <div class="card-icon">▦</div>
+        <h3>System Compatibility</h3>
         <p>
-          Every drone project has different requirements.
-          The right combination of flight control hardware,
-          navigation modules and supporting components
-          can make a difference.
-        </p>
-
-        <p>
-          We help customers explore suitable hardware
-          combinations based on their project needs,
-          development goals and integration requirements.
-        </p>
-
-        <a href="#contact" class="button">
-          Discuss Your Project →
-        </a>
-      </div>
-
-      <div class="solution-list">
-
-        <div class="solution-item">
-          <div class="solution-index">01</div>
-          <div>
-            <strong>Hardware Selection</strong>
-            <p>Explore components that match your project requirements.</p>
-          </div>
-        </div>
-
-        <div class="solution-item">
-          <div class="solution-index">02</div>
-          <div>
-            <strong>System Compatibility</strong>
-            <p>Consider interfaces and hardware combinations.</p>
-          </div>
-        </div>
-
-        <div class="solution-item">
-          <div class="solution-index">03</div>
-          <div>
-            <strong>Project Integration</strong>
-            <p>Build a suitable hardware foundation for your application.</p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Applications -->
-
-  <section class="content-section applications" id="applications">
-    <div class="container">
-
-      <div class="section-heading">
-        <div class="eyebrow">APPLICATION AREAS</div>
-        <h2>Supporting Different Drone Applications.</h2>
-        <p>
-          Hardware requirements vary across industries.
-          We work with customers to explore components
-          and configurations for their specific projects.
+          Consider interfaces, components
+          and system integration requirements.
         </p>
       </div>
 
-      <div class="application-grid">
-
-        <div class="application-card">
-          <h3>Aerial Surveying</h3>
-          <p>Hardware for mapping, positioning and data collection platforms.</p>
-        </div>
-
-        <div class="application-card">
-          <h3>Agriculture</h3>
-          <p>Components for agricultural drone development and integration.</p>
-        </div>
-
-        <div class="application-card">
-          <h3>Industrial Operations</h3>
-          <p>Hardware options for industrial and specialized drone projects.</p>
-        </div>
-
-        <div class="application-card">
-          <h3>Research & Development</h3>
-          <p>Development platforms and components for engineering teams.</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- About -->
-
-  <section class="content-section about-section" id="about">
-    <div class="container">
-      <div class="about-box">
-        <div class="eyebrow">ABOUT CYBER X ROBOTS</div>
-
-        <h2>Built Around Your Ideas. Powered by Hardware.</h2>
-
+      <div class="card">
+        <div class="card-icon">↗</div>
+        <h3>Project Collaboration</h3>
         <p>
-          Cyber X Robots focuses on drone flight control hardware,
-          navigation modules and essential electronic components.
-          Our goal is to help drone developers, integrators and
-          businesses find suitable hardware for their projects.
-
-          <br><br>
-
-          We believe good solutions start with understanding
-          real project requirements and choosing the right
-          hardware foundation.
+          Discuss your drone platform,
+          application and hardware needs.
         </p>
       </div>
-    </div>
-  </section>
-
-  <!-- Contact -->
-
-  <section class="content-section contact-section" id="contact">
-    <div class="container">
-
-      <div class="eyebrow">LET'S BUILD SOMETHING TOGETHER</div>
-
-      <h2>Have a Drone Project in Mind?</h2>
-
-      <p>
-        Tell us about your project, hardware requirements
-        or product interests. Let's explore the possibilities together.
-      </p>
-
-      <a href="mailto:liuyulia22@gmail.com?subject=Cyber%20X%20Robots%20Business%20Inquiry"
-         class="button">
-        Contact Our Team →
-      </a>
-
-      <a class="contact-email" href="mailto:liuyulia22@gmail.com">
-        liuyulia22@gmail.com
-      </a>
 
     </div>
-  </section>
+
+    <p style="margin-top:25px">
+      <a class="card-link" href="solutions.html">Discover Our Solutions →</a>
+    </p>
+
+  </div>
+</section>
+
+<!-- APPLICATIONS -->
+
+<section class="section">
+  <div class="container">
+
+    <p class="eyebrow">Applications</p>
+
+    <h2 class="section-title">Supporting Different Drone Applications.</h2>
+
+    <p class="section-desc">
+      Hardware requirements vary according to
+      aircraft configuration, payload and mission.
+    </p>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>Aerial Surveying</h3>
+        <p>Hardware considerations for mapping and surveying platforms.</p>
+      </div>
+
+      <div class="card">
+        <h3>Agriculture</h3>
+        <p>Hardware requirements for agricultural drone systems.</p>
+      </div>
+
+      <div class="card">
+        <h3>Industrial Operations</h3>
+        <p>Components and integration for industrial drone applications.</p>
+      </div>
+
+    </div>
+
+    <p style="margin-top:25px">
+      <a class="card-link" href="applications.html">Explore Applications →</a>
+    </p>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="section section-light">
+  <div class="container">
+
+    <p class="eyebrow">About Cyber X Robots</p>
+
+    <h2 class="section-title">Focused on the Hardware Behind Better Flight.</h2>
+
+    <p class="section-desc">
+      Cyber X Robots focuses on drone flight control hardware,
+      supporting components and practical hardware solutions.
+      We aim to support developers, integrators and businesses
+      building their own drone platforms.
+    </p>
+
+    <a class="btn" href="about.html">Learn More About Us →</a>
+
+  </div>
+</section>
+
+<!-- BLOG -->
+
+<section class="section">
+  <div class="container">
+
+    <p class="eyebrow">Knowledge & Insights</p>
+
+    <h2 class="section-title">Explore the World of Drone Technology.</h2>
+
+    <p class="section-desc">
+      Technical insights, hardware knowledge,
+      product updates and industry perspectives.
+    </p>
+
+    <a class="btn" href="blog.html">Visit Our Blog →</a>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="cta">
+  <div class="container">
+
+    <h2>Building Your Next Drone Project?</h2>
+
+    <p>
+      Tell us about your platform, application
+      and hardware requirements.
+    </p>
+
+    <a class="btn" href="contact.html">Contact Cyber X Robots ↗</a>
+
+  </div>
+</section>
 
 </main>
 
-<footer>
-  <div class="container footer-content">
-    <div class="footer-brand">CYBER X ROBOTS</div>
-    <div>Drone Hardware · Technology · Integration</div>
-    <div>© 2026 Cyber X Robots. All rights reserved.</div>
+<footer class="footer">
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+        <h3>CYBER X ROBOTS</h3>
+        <p>
+          Drone flight control hardware,
+          supporting components and practical solutions.
+        </p>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <a href="products.html">Products</a>
+        <a href="solutions.html">Solutions</a>
+        <a href="applications.html">Applications</a>
+        <a href="blog.html">Blog</a>
+      </div>
+
+      <div>
+        <h4>Company</h4>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="mailto:liuyulia22@gmail.com">Email Us</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 Cyber X Robots. All rights reserved.
+    </div>
+
   </div>
 </footer>
 
 </body>
 </html>
+
