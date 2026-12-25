@@ -1013,3 +1013,21 @@ body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.65}
     font-size: 9px;
   }
 }
+
+
+/* HOMEPAGE: LESS COPY, MORE PRODUCT VISUALS */
+.home-hero-desc { max-width: 440px; font-size: 17px; letter-spacing: .2px; }
+.home-product-card { padding: 18px 18px 20px; }
+.home-product-card .media-slot { min-height: 190px; margin: 12px 0 16px; }
+.home-product-card h3 { margin-bottom: 2px; }
+.home-product-card p:empty { display: none; }
+.solutions-heading { grid-template-columns: 1fr auto; }
+.solutions-heading>p { max-width: 280px; font-size: 13px; }
+.solution-steps { margin-top: 30px; margin-bottom: 20px; }
+.solution-step h3 { margin: 12px 0 4px; }
+.application-list a { padding-top: 23px; padding-bottom: 23px; }
+.application-list strong { font-size: 19px; }
+@media (max-width: 850px) {
+  .solutions-heading { grid-template-columns: 1fr; }
+  .solutions-heading>p { max-width: 600px; }
+}
