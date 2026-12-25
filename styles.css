@@ -1408,3 +1408,70 @@ img{max-width:100%}
   }
   .image-bg::before,.image-bg--right::before,.image-bg--soft::before{background-position:center}
 }
+
+
+/* SITE-WIDE HERO CONSISTENCY — PHOTO + GRADIENT OVERLAY */
+.page-intro,
+.products-page .products-hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background-color:#09253b;
+  background-image:var(--cx-gradient);
+  border:0;
+}
+.page-intro::before,
+.products-page .products-hero::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background-image:
+    linear-gradient(90deg,rgba(5,22,38,.94) 0%,rgba(7,39,61,.82) 48%,rgba(7,65,88,.58) 100%),
+    url("images/industrial-uav-bg.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+.page-intro .breadcrumbs{color:#b5cbd6}
+.page-intro h1,
+.products-page .products-hero h1{color:#fff}
+.page-intro p:not(.eyebrow),
+.products-page .products-hero-desc{color:#d0e0e8}
+.page-intro .eyebrow,
+.products-page .products-hero .eyebrow{color:#79d0dc}
+.page-intro{border-bottom:1px solid rgba(255,255,255,.12)}
+.products-page .products-hero .btn-outline{
+  color:#fff;
+  border-color:rgba(220,241,248,.55);
+}
+.products-page .products-hero .btn-outline:hover{
+  background:rgba(255,255,255,.12);
+  border-color:#fff;
+}
+.products-page .products-hero .btn{
+  background-image:linear-gradient(110deg,#28a9bd,#087ca5 60%,#15517a);
+}
+.cards .card,
+.home-product-card,
+.products-page .product-theme-card,
+.products-page .peripheral-card{
+  background-image:linear-gradient(145deg,#fff 0%,#fbfdfe 100%);
+}
+.cards .card:hover,
+.home-product-card:hover{
+  background-image:linear-gradient(145deg,#fff 0%,#edf7fa 100%);
+}
+.media-slot{
+  background-image:radial-gradient(ellipse at 75% 18%,rgba(37,169,189,.2),transparent 42%),linear-gradient(145deg,#eaf2f5,#d4e6ec);
+}
+.footer{
+  background-image:radial-gradient(ellipse at 82% 0%,rgba(26,112,145,.25),transparent 40%),linear-gradient(125deg,#061a2c,#0c2d45 65%,#0a3d55);
+}
+@media(max-width:650px){
+  .page-intro::before,
+  .products-page .products-hero::before{
+    background-image:linear-gradient(180deg,rgba(5,22,38,.88),rgba(7,39,61,.78)),url("images/industrial-uav-bg.jpg");
+    background-position:center;
+  }
+}
