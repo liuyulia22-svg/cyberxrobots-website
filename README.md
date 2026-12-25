@@ -1,6 +1,5 @@
 # cyberxrobots-website
 Official website of Cyber X Robots
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -179,7 +178,6 @@ Official website of Cyber X Robots
     <a class="btn" href="mailto:YOUR-EMAIL@example.com">Contact Our Team →</a>
   </section>
 </main>
-
 <footer>
   © 2026 Cyber X Robots. All rights reserved.
 </footer>
