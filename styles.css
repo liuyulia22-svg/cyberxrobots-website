@@ -649,10 +649,6 @@ a {
   line-height: 1.8;
 }
 
-.footer:not(:has(.container)) {
-  padding-left: 20px;
-  padding-right: 20px;
-}
 
 @media (max-width: 850px) {
   .cards {
@@ -667,5 +663,27 @@ a {
 
   .section-heading {
     margin-bottom: 22px;
+  }
+}
+
+/* Keep call-to-action and footer content aligned to the site grid. */
+.cta > .container,
+.footer > .container {
+  width: min(var(--max-width), calc(100% - 40px));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 650px) {
+  .topbar {
+    font-size: 10px;
+  }
+
+  .brand {
+    letter-spacing: 1.2px;
+  }
+
+  .page-intro {
+    padding: 48px 0 42px;
   }
 }
