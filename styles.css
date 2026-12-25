@@ -1313,3 +1313,7 @@ img{max-width:100%}
  html{scroll-behavior:auto}
  *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+/* Ensure replacement artwork is shown only when its photo is unavailable. */
+.media-slot .page-image-fallback{display:none!important}
+.media-slot.is-empty .page-image-fallback{display:flex!important}
