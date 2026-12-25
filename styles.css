@@ -1317,3 +1317,94 @@ img{max-width:100%}
 /* Ensure replacement artwork is shown only when its photo is unavailable. */
 .media-slot .page-image-fallback{display:none!important}
 .media-slot.is-empty .page-image-fallback{display:flex!important}
+
+
+/* CYBER X ROBOTS — GRADIENT & IMAGE-BACKGROUND SYSTEM
+   Replace the image files in /images/ to use real photography.
+   All background images are optional; gradients remain as the fallback. */
+:root{
+  --cx-gradient:linear-gradient(125deg,#071d31 0%,#0b4565 52%,#087fa0 100%);
+  --cx-gradient-soft:linear-gradient(125deg,#eef5f8 0%,#e1eef3 48%,#d3e8ee 100%);
+  --cx-gradient-glow:radial-gradient(ellipse at 82% 18%,rgba(39,180,201,.24),transparent 38%),radial-gradient(ellipse at 12% 88%,rgba(18,105,151,.2),transparent 42%);
+  --cx-image-overlay:linear-gradient(90deg,rgba(5,22,38,.88) 0%,rgba(5,29,48,.68) 48%,rgba(5,29,48,.22) 100%);
+}
+/* Richer gradient surfaces */
+.home-page .home-hero,
+.products-page .products-hero,
+.page-intro{
+  background-image:var(--cx-gradient-glow),var(--cx-gradient-soft);
+}
+.home-page .home-solutions,
+.home-page .home-about,
+.cta{
+  background-image:var(--cx-gradient-glow),var(--cx-gradient);
+}
+.nav-button,.btn,.button{
+  background-image:linear-gradient(115deg,#087ca5 0%,#12618d 55%,#17466d 100%);
+  border-color:transparent;
+  box-shadow:0 7px 18px rgba(8,87,123,.16);
+}
+.nav-button:hover,.btn:hover,.button:hover{
+  background-image:linear-gradient(115deg,#075d83 0%,#103d60 100%);
+}
+/* Optional photo-backed sections.
+   Add class="image-bg image-bg--hero" to a section and place
+   images/industrial-uav-bg.jpg in the repository. */
+.image-bg{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background-color:#09253b;
+  background-image:var(--cx-gradient);
+}
+.image-bg::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background-image:var(--cx-image-overlay),url("images/industrial-uav-bg.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+.image-bg--right::before{
+  background-image:linear-gradient(90deg,rgba(5,22,38,.92) 0%,rgba(5,29,48,.68) 42%,rgba(5,29,48,.2) 100%),url("images/industrial-uav-bg.jpg");
+  background-position:center right;
+}
+.image-bg--soft::before{
+  background-image:linear-gradient(90deg,rgba(7,29,49,.82),rgba(7,29,49,.28)),url("images/industrial-uav-bg.jpg");
+}
+.image-bg .container,
+.image-bg .content,
+.image-bg .section-heading{position:relative;z-index:1}
+.image-bg h1,.image-bg h2,.image-bg h3,
+.image-bg p,.image-bg .eyebrow{color:#fff}
+.image-bg .eyebrow{color:#83d5df}
+/* The homepage hero can use a full-width photograph behind its copy. */
+.home-page .home-hero{
+  position:relative;
+  isolation:isolate;
+  background-color:#e8f1f5;
+  background-image:var(--cx-gradient-glow),var(--cx-gradient-soft);
+}
+.home-page .home-hero::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background-image:linear-gradient(90deg,rgba(239,246,249,.97) 0%,rgba(232,242,246,.88) 48%,rgba(220,237,243,.48) 100%),url("images/home-hero-background.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+.home-page .home-hero h1{background:linear-gradient(100deg,#09253b 0%,#087ca5 72%,#24a9bd 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.home-page .home-hero h1 span{color:#087ca5;-webkit-text-fill-color:#087ca5}
+.home-page .hero-panel{border:1px solid rgba(119,202,218,.24);background-image:radial-gradient(circle at 20% 15%,rgba(39,180,201,.28),transparent 38%),linear-gradient(145deg,#123c59,#071b2d)}
+/* Use image-bg on any section that should carry a photographic background. */
+@media(max-width:650px){
+  .home-page .home-hero::before{
+    background-image:linear-gradient(180deg,rgba(239,246,249,.96),rgba(232,242,246,.86)),url("images/home-hero-background.jpg");
+    background-position:center;
+  }
+  .image-bg::before,.image-bg--right::before,.image-bg--soft::before{background-position:center}
+}
