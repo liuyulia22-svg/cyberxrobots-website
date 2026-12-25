@@ -1031,3 +1031,22 @@ body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.65}
   .solutions-heading { grid-template-columns: 1fr; }
   .solutions-heading>p { max-width: 600px; }
 }
+
+
+/* HOMEPAGE HERO — TEMPORARY UAV TECH VISUAL */
+.hero-tech-placeholder{display:none;position:absolute;inset:0;overflow:hidden;align-items:center;justify-content:center;color:#c7e5ee;background:radial-gradient(ellipse at 50% 48%,#174e68 0%,#0c2e48 48%,#071c30 100%)}
+.media-slot.is-empty .hero-tech-placeholder{display:flex}
+.hero-tech-grid{position:absolute;inset:0;opacity:.22;background-image:linear-gradient(rgba(133,202,219,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(133,202,219,.2) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.hero-tech-top,.hero-tech-bottom{position:absolute;left:25px;right:25px;display:flex;justify-content:space-between;gap:14px;color:#9bbdcb;font-size:8px;font-weight:800;letter-spacing:1.5px;z-index:2}
+.hero-tech-top{top:22px}.hero-tech-bottom{bottom:20px;color:#80a9ba;font-size:7px}
+.hero-drone-schematic{position:relative;width:min(66%,390px);aspect-ratio:1.35;filter:drop-shadow(0 0 22px rgba(45,184,207,.18))}
+.drone-arm{position:absolute;left:50%;top:50%;height:5px;width:43%;border-radius:8px;background:linear-gradient(90deg,#9adce4,#4d9eb5);transform-origin:center}
+.arm-a{transform:translate(-50%,-50%) rotate(32deg)}.arm-b{transform:translate(-50%,-50%) rotate(-32deg)}
+.arm-c{transform:translate(-50%,-50%) rotate(148deg)}.arm-d{transform:translate(-50%,-50%) rotate(-148deg)}
+.drone-rotor{position:absolute;width:24%;aspect-ratio:1;border:1px solid rgba(133,216,228,.75);border-radius:50%;background:radial-gradient(circle,rgba(84,179,197,.2) 0 35%,transparent 37%);box-shadow:0 0 0 7px rgba(86,173,193,.07),inset 0 0 20px rgba(67,177,198,.1)}
+.rotor-a{left:4%;top:3%}.rotor-b{right:4%;top:3%}.rotor-c{left:4%;bottom:3%}.rotor-d{right:4%;bottom:3%}
+.drone-body{position:absolute;left:50%;top:50%;width:25%;height:38%;transform:translate(-50%,-50%) rotate(45deg);border:1px solid #9adce4;border-radius:9px;background:linear-gradient(145deg,#347c94,#102f49);box-shadow:0 0 28px rgba(58,190,207,.22)}
+.drone-core{position:absolute;left:50%;top:50%;width:8%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#a9f0ec;box-shadow:0 0 18px #4ec7d1}
+.hero-tech-label{position:absolute;z-index:2;padding:6px 9px;border:1px solid rgba(128,197,211,.35);background:rgba(5,24,39,.72);color:#b9d9e3;font-size:7px;font-weight:800;letter-spacing:1.1px}
+.label-flight{left:7%;top:31%}.label-navigation{right:7%;top:31%}.label-platform{left:50%;bottom:20%;transform:translateX(-50%)}
+@media(max-width:650px){.hero-tech-top,.hero-tech-bottom{left:14px;right:14px;font-size:7px}.hero-drone-schematic{width:72%}.hero-tech-label{font-size:6px;padding:5px 6px}.label-flight{left:3%;top:28%}.label-navigation{right:3%;top:28%}.label-platform{bottom:22%}}
