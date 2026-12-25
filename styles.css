@@ -820,3 +820,16 @@ a {
  .extra-grid>div { border-right:0; border-bottom:1px solid var(--line); }
  .extra-grid>div:last-child { border-bottom:0; }
 }
+
+
+/* Streamlined homepage credibility strip */
+.home-proof { padding:24px 0; background:#102b43; border-top:1px solid rgba(255,255,255,.1); }
+.home-proof-inner { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) auto; align-items:center; gap:24px; }
+.home-proof-inner>div { display:flex; flex-direction:column; gap:4px; }
+.home-proof-inner strong { color:#fff; font-size:18px; line-height:1.2; }
+.home-proof-inner span { color:#aebfca; font-size:10px; letter-spacing:.8px; text-transform:uppercase; }
+.home-proof-inner>a { color:#7bd0d8; font-size:11px; font-weight:800; white-space:nowrap; }
+@media (max-width:650px) {
+ .home-proof-inner { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+ .home-proof-inner>a { grid-column:1 / -1; }
+}
