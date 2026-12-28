@@ -2705,3 +2705,214 @@ input:focus,textarea:focus,select:focus{border-color:var(--dji-blue)}
   .home-page .home-hero .hero-actions .btn-outline{padding:10px 17px;font-size:11px}
   .home-page .home-hero .media-slot--cover{min-height:220px}
 }
+
+
+/* DJI-STYLE INNER PAGE REFINEMENT — restrained typography, clear spacing and editorial layout */
+:root{
+  --inner-ink:#202326;
+  --inner-copy:#59636b;
+  --inner-muted:#7a858d;
+  --inner-line:#e5e9ec;
+  --inner-surface:#f4f6f7;
+  --inner-blue:#0872ce;
+}
+body:not(.home-page){
+  color:var(--inner-ink);
+  font-size:15px;
+  line-height:1.7;
+}
+body:not(.home-page) .container{
+  width:min(1160px,calc(100% - 48px));
+}
+body:not(.home-page) .page-intro,
+body:not(.home-page) .catalog-page-heading{
+  padding:46px 0 42px;
+}
+body:not(.home-page) .page-intro h1,
+body:not(.home-page) .catalog-page-heading h1{
+  max-width:850px;
+  margin:10px 0 14px;
+  font-size:clamp(32px,3.35vw,44px);
+  line-height:1.14;
+  letter-spacing:-.04em;
+  font-weight:600;
+}
+body:not(.home-page) .page-intro p:not(.eyebrow),
+body:not(.home-page) .catalog-page-heading> .container>p:not(.eyebrow){
+  max-width:700px;
+  font-size:15px;
+  line-height:1.8;
+  color:#c5cbd0;
+}
+body:not(.home-page) .catalog-page-heading p:not(.eyebrow){color:#5d6870}
+body:not(.home-page) .eyebrow{
+  font-size:10px;
+  line-height:1.5;
+  letter-spacing:.13em;
+  font-weight:650;
+}
+body:not(.home-page) .breadcrumbs{
+  margin-bottom:20px;
+  font-size:11px;
+  color:#7b858c;
+}
+body:not(.home-page) .page-visual-section{
+  padding:48px 0;
+}
+body:not(.home-page) .page-visual-grid{
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  gap:clamp(28px,5vw,64px);
+  align-items:center;
+}
+body:not(.home-page) .page-visual-grid .media-slot{
+  min-height:300px;
+  aspect-ratio:1.55/1;
+}
+body:not(.home-page) .page-visual-copy{
+  max-width:470px;
+}
+body:not(.home-page) .page-visual-copy h2{
+  margin:9px 0 0;
+  font-size:clamp(26px,2.7vw,36px);
+  line-height:1.18;
+  letter-spacing:-.035em;
+  font-weight:600;
+}
+body:not(.home-page) .section{
+  padding:58px 0;
+}
+body:not(.home-page) .section-heading{
+  max-width:760px;
+  margin:0 auto 28px;
+}
+body:not(.home-page) .section-heading h2{
+  margin:8px 0 0;
+  font-size:clamp(25px,2.6vw,34px);
+  line-height:1.2;
+  letter-spacing:-.035em;
+  font-weight:600;
+}
+body:not(.home-page) .section-heading>p:not(.eyebrow){
+  font-size:14px;
+  color:var(--inner-copy);
+}
+body:not(.home-page) .cards{
+  gap:14px;
+}
+body:not(.home-page) .cards>.card,
+body:not(.home-page) .grid>.card{
+  padding:23px 24px;
+  min-height:0;
+}
+body:not(.home-page) .cards>.card h3,
+body:not(.home-page) .grid>.card h3{
+  margin:0 0 9px;
+  font-size:17px;
+  line-height:1.35;
+  letter-spacing:-.015em;
+  font-weight:600;
+}
+body:not(.home-page) .cards>.card p,
+body:not(.home-page) .grid>.card p{
+  font-size:13px;
+  line-height:1.75;
+  color:#626d75;
+}
+body:not(.home-page) .cta{
+  padding:48px 0;
+}
+body:not(.home-page) .cta h2{
+  max-width:720px;
+  font-size:clamp(26px,3vw,38px);
+  line-height:1.15;
+  letter-spacing:-.04em;
+  font-weight:600;
+}
+body:not(.home-page) .cta .eyebrow{margin-bottom:10px}
+body:not(.home-page) .button,
+body:not(.home-page) .btn{
+  border-radius:2px;
+  padding:11px 20px;
+  font-size:12px;
+  font-weight:650;
+}
+body:not(.home-page) .catalog-toolbar{
+  padding:20px 22px;
+  margin-bottom:20px;
+}
+body:not(.home-page) .catalog-toolbar h2{
+  font-size:23px;
+  line-height:1.2;
+  letter-spacing:-.03em;
+  font-weight:600;
+}
+body:not(.home-page) .catalog-layout{gap:22px}
+body:not(.home-page) .catalog-sidebar{padding:20px}
+body:not(.home-page) .catalog-sidebar h3{
+  font-size:15px;
+  font-weight:650;
+  margin:0 0 12px;
+}
+body:not(.home-page) .product-filter-button{
+  padding:10px 12px;
+  font-size:12px;
+  line-height:1.4;
+}
+body:not(.home-page) .product-gallery-grid{gap:14px}
+body:not(.home-page) .product-gallery-info h3{font-size:15px;line-height:1.35}
+body:not(.home-page) .product-gallery-info{padding:15px 16px 17px}
+body:not(.home-page) .product-detail-hero{padding:38px 0 48px}
+body:not(.home-page) .product-detail-copy h1{
+  font-size:clamp(30px,3.3vw,44px);
+  line-height:1.12;
+  letter-spacing:-.04em;
+  font-weight:600;
+}
+body:not(.home-page) .product-detail-copy p{font-size:14px;line-height:1.75}
+body:not(.home-page) .product-detail-spec-section{padding:48px 0 60px}
+body:not(.home-page) .product-detail-spec-section h2{
+  font-size:clamp(24px,2.5vw,32px);
+  line-height:1.2;
+  letter-spacing:-.035em;
+}
+body:not(.home-page) .detail-spec-grid{max-width:900px}
+body:not(.home-page) .detail-spec-row{font-size:13px}
+body:not(.home-page) .brand-story-intro{
+  max-width:780px;
+  margin-top:16px;
+  font-size:15px;
+  line-height:1.85;
+  color:#d0d5d9;
+}
+body:not(.home-page) .footer{font-size:13px}
+body:not(.home-page) .footer h3,
+body:not(.home-page) .footer h4{font-size:15px}
+@media(max-width:850px){
+  body:not(.home-page) .page-visual-grid{grid-template-columns:1fr;gap:24px}
+  body:not(.home-page) .page-visual-copy{max-width:680px}
+  body:not(.home-page) .page-visual-grid .media-slot{min-height:260px}
+}
+@media(max-width:650px){
+  body:not(.home-page) .container{width:min(100% - 32px,1160px)}
+  body:not(.home-page) .page-intro,
+  body:not(.home-page) .catalog-page-heading{padding:34px 0 30px}
+  body:not(.home-page) .page-intro h1,
+  body:not(.home-page) .catalog-page-heading h1{font-size:clamp(29px,8vw,36px);line-height:1.16}
+  body:not(.home-page) .page-intro p:not(.eyebrow),
+  body:not(.home-page) .catalog-page-heading> .container>p:not(.eyebrow){font-size:14px}
+  body:not(.home-page) .page-visual-section{padding:32px 0}
+  body:not(.home-page) .page-visual-grid .media-slot{min-height:210px;aspect-ratio:16/10}
+  body:not(.home-page) .section{padding:42px 0}
+  body:not(.home-page) .section-heading{margin-bottom:20px}
+  body:not(.home-page) .cards{gap:10px}
+  body:not(.home-page) .cards>.card,
+  body:not(.home-page) .grid>.card{padding:19px}
+  body:not(.home-page) .cta{padding:38px 0}
+  body:not(.home-page) .catalog-toolbar{padding:16px;gap:14px}
+  body:not(.home-page) .catalog-layout{gap:14px}
+  body:not(.home-page) .catalog-sidebar{padding:15px}
+  body:not(.home-page) .product-gallery-grid{gap:10px}
+  body:not(.home-page) .product-detail-hero{padding:28px 0 36px}
+  body:not(.home-page) .product-detail-spec-section{padding:38px 0 46px}
+  body:not(.home-page) .brand-story-intro{font-size:14px;line-height:1.8}
+}
