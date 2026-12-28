@@ -1475,3 +1475,24 @@ img{max-width:100%}
     background-position:center;
   }
 }
+
+
+/* PRODUCT CATALOG SPECIFICATION TABLES */
+.products-page .spec-intro{margin:28px 0 12px;max-width:820px}
+.products-page .spec-intro h4{margin:0 0 6px;color:#0b3048;font-size:17px}
+.products-page .spec-intro p,.products-page .spec-footnote{font-size:12px;line-height:1.75;color:#637987;max-width:900px}
+.products-page .spec-table-wrap{width:100%;overflow-x:auto;margin:14px 0 22px;border:1px solid #dce6eb;background:#fff}
+.products-page .product-spec-table{width:100%;min-width:760px;border-collapse:collapse;font-size:12px;line-height:1.55}
+.products-page .product-spec-table th{background:linear-gradient(110deg,#0b3048,#087ca5);color:#fff;text-align:left;font-size:11px;font-weight:800;padding:12px 13px;white-space:nowrap}
+.products-page .product-spec-table td{padding:11px 13px;border-bottom:1px solid #e5edf1;vertical-align:top;color:#425967}
+.products-page .product-spec-table tbody tr:nth-child(even){background:#f3f7f9}
+.products-page .product-spec-table tbody tr:hover{background:#eaf4f7}
+.products-page .spec-footnote{padding:0 2px;margin:10px 0 20px}
+.products-page .catalog-subsection .spec-table-wrap{margin-top:16px}
+.products-page .catalog-subsection .spec-intro{margin-top:30px}
+@media(max-width:650px){
+ .products-page .spec-intro h4{font-size:16px}
+ .products-page .product-spec-table{font-size:11px}
+ .products-page .product-spec-table th,.products-page .product-spec-table td{padding:9px 10px}
+ .products-page .spec-table-wrap{margin:12px -1px 18px}
+}
