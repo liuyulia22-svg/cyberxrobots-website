@@ -96,7 +96,15 @@
       </div>
     </div>
 
-    <div class="catalog-subsection" id="ai-controllers">
+
+      <div class="spec-intro"><h4>Open-Source Controller Specifications</h4><p>Specifications published for the CyberX open-source controller family.</p></div>
+      <div class="spec-table-wrap"><table class="product-spec-table"><thead><tr><th>Model</th><th>Size</th><th>Weight</th><th>Rated Voltage</th><th>Main Processor</th><th>Sensor Configuration</th></tr></thead><tbody>
+      <tr><td>CyberX-CubePro / V6X Pro</td><td>85 × 45 × 29.8 mm</td><td>75 g</td><td>8–100 V</td><td>STM32H753, 400 MHz; 2 MB memory, 1 MB SRAM</td><td>3 redundant IMUs: ICM42688 ×2 + IIM42652; ICP20100 + BMP581 barometers</td></tr>
+      <tr><td>CyberX-Nano</td><td>Not specified in brochure</td><td>Not specified</td><td>8–100 V family reference</td><td>STM32H743</td><td>ICM42688P + BMI088; ICP20100 + BMP581</td></tr>
+      <tr><td>CyberX-Cube</td><td>Not specified in brochure</td><td>Not specified</td><td>Not specified</td><td>STM32H743</td><td>Dual ICM42688P; ICP20100 barometer</td></tr>
+      </tbody></table></div>
+      <p class="spec-footnote">The brochure describes Nano with a vibration damping structure and IMU temperature control, and Cube as optimized for small/medium multirotors and electric fixed-wing aircraft. Confirm the exact hardware revision and full parameter sheet when ordering.</p>
+\n    <div class="catalog-subsection" id="ai-controllers">
       <div class="catalog-subheading"><span>01B</span><div><h3>AI Flight Controllers</h3></div></div>
       <div class="model-list">
         <article class="model-card model-card-featured"><span class="model-tag">FEATURED · AI FC</span><h4>CM5AIFC</h4><a href="contact.html">Ask about CM5AIFC ↗</a></article>
@@ -105,7 +113,19 @@
         <article class="model-card"><span class="model-tag">COMPACT AI FC</span><h4>RKAIFC-Mini</h4><a href="contact.html">Ask about RKAIFC-Mini ↗</a></article>
         <article class="model-card"><span class="model-tag">COMPACT AI FC</span><h4>RDKAIFC-Mini</h4><a href="contact.html">Ask about RDKAIFC-Mini ↗</a></article>
       </div>
-      <div class="technical-note"><strong>Important:</strong> AI flight controllers are hardware development platforms. AI algorithms and application software are developed or integrated by the customer; they are not supplied as ready-to-use AI applications unless explicitly specified.</div>
+
+      <div class="spec-intro"><h4>Published AI Flight Controller Specifications</h4><p>Hardware specifications transcribed from the product brochure. AI models and application software are not included as ready-to-use functions.</p></div>
+      <div class="spec-table-wrap"><table class="product-spec-table"><thead><tr><th>Model</th><th>Size</th><th>Input</th><th>Computing Platform</th><th>CPU / AI Performance</th><th>RAM</th></tr></thead><tbody>
+      <tr><td>RDKAIFC-Mini</td><td>40 × 55 × 21 mm</td><td>9–100 V</td><td>D-Robotics RDK X5</td><td>8-core Cortex-A55 @ 1.5 GHz; 10 TOPS NPU</td><td>4 / 8 GB</td></tr>
+      <tr><td>RDKAIFC</td><td>88 × 59 × 22 mm</td><td>9–100 V, XT30</td><td>D-Robotics RDK X5</td><td>8-core Cortex-A55 @ 1.5 GHz; 10 TOPS NPU</td><td>4 / 8 GB</td></tr>
+      <tr><td>CM5AIFC</td><td>88 × 59 × 22 mm</td><td>9–100 V, XT30</td><td>Raspberry Pi CM5 + Hailo</td><td>4-core Cortex-A76 @ 2.4 GHz; 13 / 26 TOPS</td><td>4 / 8 GB</td></tr>
+      <tr><td>CM4-4/5G</td><td>83 × 62 × 26 mm</td><td>12–24 V, XT30</td><td>Raspberry Pi CM4 + Quectel EC20</td><td>4-core Cortex-A72 @ 1.5 GHz</td><td>2 / 4 / 8 GB</td></tr>
+      <tr><td>RKAIFC-Mini</td><td>40 × 55 × 21 mm</td><td>9–100 V</td><td>Orange Pi + RK3588</td><td>4-core Cortex-A55 @ 1.8 GHz; 6 TOPS NPU</td><td>4 / 8 GB</td></tr>
+      <tr><td>JetAIFC-Nano</td><td>62 × 131 × 22 mm</td><td>9–100 V, XT30</td><td>NVIDIA Jetson Orin Nano</td><td>6-core Cortex-A78AE @ 1.5 GHz; 67 TOPS</td><td>8 GB</td></tr>
+      <tr><td>JetAIFC-NX</td><td>62 × 131 × 22 mm</td><td>9–100 V, XT30</td><td>NVIDIA Jetson Orin NX</td><td>8-core Cortex-A78AE @ 2.0 GHz; 100 / 157 TOPS</td><td>8 / 16 GB</td></tr>
+      </tbody></table></div>
+      <p class="spec-footnote">The brochure also lists RDKAIFC communication and FC interface details, including Ethernet, MIPI-CSI, USB, HDMI and serial interfaces. Interface configurations vary by model; please request the model-specific interface drawing before integration.</p>
+\n      <div class="technical-note"><strong>Important:</strong> AI flight controllers are hardware development platforms. AI algorithms and application software are developed or integrated by the customer; they are not supplied as ready-to-use AI applications unless explicitly specified.</div>
     </div>
 
     <div class="catalog-subsection">
@@ -156,7 +176,33 @@
   </div>
 </section>
 
-<section class="product-extra-section">
+
+<section class="product-catalog-section" id="mission-payloads">
+  <div class="container">
+    <div class="catalog-heading"><div><p class="eyebrow">04 / MISSION EQUIPMENT</p><h2>Non-Weapon Mission Payloads</h2></div></div>
+    <div class="spec-table-wrap"><table class="product-spec-table"><thead><tr><th>Product</th><th>Published Specifications</th></tr></thead><tbody>
+    <tr><td>P-L-1 Three-Axis High-Power Searchlight</td><td>40–80 V; 165 × 155 × 205 mm; 1270 ± 10 g; rated power 300 W; luminous flux 30,000 lm ± 3%; 100 lm/W.</td></tr>
+    <tr><td>P-S-1 Airborne Digital Voice Broadcasting System</td><td>24 V; 171 × 143 × 90 mm; 480 g; max sound pressure 130 dBA; Ethernet; max power ≤50 W; stated broadcast distance up to 800 m; pitch angle 0–90°.</td></tr>
+    <tr><td>P-LSF-1 5-in-1 Pod</td><td>187 × 136 × 154 mm (nose 0°); 155 × 136 × 187 mm (nose 90°); 820 g; 24 V; peak power ≤80 W; single-hook payload 5 kg; Ethernet interface; working temperature −20 to 45°C.</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+\n
+<section class="product-catalog-section" id="batteries">
+  <div class="container">
+    <div class="catalog-heading"><div><p class="eyebrow">05 / POWER SYSTEMS</p><h2>UAV Batteries & Cells</h2></div></div>
+    <p class="spec-footnote">The brochure lists customizable high-density and high-rate cells and packs. The following are representative published pack configurations; availability and electrical limits should be confirmed for each project.</p>
+    <div class="spec-table-wrap"><table class="product-spec-table"><thead><tr><th>Series</th><th>Model</th><th>Capacity</th><th>Energy</th><th>Size</th><th>Weight</th><th>Energy Density</th></tr></thead><tbody>
+    <tr><td>High Density</td><td>25AH6S</td><td>25 Ah</td><td>525 Wh</td><td>180 × 70 × 65 mm</td><td>1.5 kg</td><td>350 Wh/kg</td></tr>
+    <tr><td>High Density</td><td>36AH12S</td><td>36 Ah</td><td>1512 Wh</td><td>210 × 88 × 130 mm</td><td>4.0 kg</td><td>340 Wh/kg</td></tr>
+    <tr><td>High Density</td><td>41AH14S</td><td>41 Ah</td><td>2009 Wh</td><td>210 × 88 × 152 mm</td><td>5.4 kg</td><td>370 Wh/kg</td></tr>
+    <tr><td>High Rate</td><td>1.6AH6S</td><td>1.6 Ah</td><td>35.52 Wh</td><td>82 × 38 × 47 mm</td><td>0.32 kg</td><td>111 Wh/kg</td></tr>
+    <tr><td>High Rate</td><td>8.0AH8S</td><td>8.0 Ah</td><td>236.8 Wh</td><td>147 × 70 × 67 mm</td><td>1.5 kg</td><td>160 Wh/kg</td></tr>
+    <tr><td>High Rate</td><td>16AH8S</td><td>16 Ah</td><td>473.6 Wh</td><td>185 × 75 × 91 mm</td><td>2.65 kg</td><td>178.7 Wh/kg</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+\n<section class="product-extra-section">
   <div class="container">
     <div class="catalog-heading">
       <div><p class="eyebrow">MORE EQUIPMENT</p><h2>Additional Products</h2></div>
