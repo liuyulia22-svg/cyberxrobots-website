@@ -85,7 +85,7 @@
       const items = Array.from(source.children);
       const wrapper = document.createElement("div");
       const track = document.createElement("div");
-      wrapper.className = "auto-marquee";
+      wrapper.className = selector === ".application-list" ? "auto-marquee application-list" : "auto-marquee";
       wrapper.setAttribute("aria-label", "Automatically scrolling content. Hover or focus to pause.");
       track.className = "auto-marquee-track";
       source.parentNode.insertBefore(wrapper, source);
