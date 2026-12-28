@@ -2620,3 +2620,88 @@ input:focus,textarea:focus,select:focus{border-color:var(--dji-blue)}
   .home-page .home-hero h1{font-size:clamp(38px,9.5vw,48px);line-height:1.1;letter-spacing:-.04em;margin-bottom:17px}
   .home-page .home-hero-desc{font-size:16px;line-height:1.7;margin-bottom:22px}
 }
+
+
+/* DJI-STYLE HOMEPAGE HERO — restrained scale and balanced editorial layout */
+.home-page .home-hero{
+  padding:54px 0 58px;
+}
+.home-page .home-hero-grid{
+  grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+  gap:clamp(34px,5vw,68px);
+  min-height:410px;
+  padding-bottom:0;
+}
+.home-page .home-hero-copy{
+  max-width:520px;
+  padding:8px 0;
+}
+.home-page .home-hero .eyebrow{
+  font-size:11px;
+  line-height:1.5;
+  letter-spacing:.105em;
+  font-weight:650;
+  margin:0 0 18px;
+}
+.home-page .home-hero h1{
+  max-width:540px;
+  font-size:clamp(38px,4.05vw,54px);
+  line-height:1.12;
+  letter-spacing:-.045em;
+  font-weight:600;
+  margin:0 0 19px;
+}
+.home-page .home-hero-desc{
+  max-width:490px;
+  font-size:16px;
+  line-height:1.75;
+  letter-spacing:0;
+  color:#59636b;
+  margin:0 0 22px;
+}
+.home-page .home-hero .hero-actions{
+  gap:10px;
+  margin-top:22px;
+}
+.home-page .home-hero .hero-actions .btn,
+.home-page .home-hero .hero-actions .btn-outline{
+  padding:11px 21px;
+  font-size:12px;
+}
+.home-page .home-hero .media-slot--cover{
+  min-height:350px;
+  aspect-ratio:1.38/1;
+}
+@media(max-width:850px){
+  .home-page .home-hero{padding:48px 0 52px}
+  .home-page .home-hero-grid{
+    grid-template-columns:1fr;
+    gap:28px;
+    min-height:0;
+  }
+  .home-page .home-hero-copy{max-width:650px}
+  .home-page .home-hero .media-slot--cover{min-height:300px;aspect-ratio:16/9}
+}
+@media(max-width:650px){
+  .home-page .home-hero{padding:38px 0 42px}
+  .home-page .home-hero .eyebrow{
+    font-size:10px;
+    letter-spacing:.09em;
+    margin-bottom:14px;
+  }
+  .home-page .home-hero h1{
+    font-size:clamp(34px,8.6vw,42px);
+    line-height:1.13;
+    letter-spacing:-.04em;
+    margin-bottom:15px;
+  }
+  .home-page .home-hero-desc{
+    font-size:15px;
+    line-height:1.7;
+    margin-bottom:18px;
+  }
+  .home-page .home-hero .hero-actions{margin-top:18px;gap:9px}
+  .home-page .home-hero .hero-actions .btn,
+  .home-page .home-hero .hero-actions .btn-outline{padding:10px 17px;font-size:11px}
+  .home-page .home-hero .media-slot--cover{min-height:220px}
+}
