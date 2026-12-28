@@ -1578,3 +1578,43 @@ img{max-width:100%}
 @media(max-width:900px){.products-page .product-subcategory .product-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.products-page .product-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.products-page .product-category-content{padding:6px 12px 16px 22px}.products-page .product-subcategory{padding-left:12px}.products-page .product-subcategory .product-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.products-page .product-category-group>summary{padding:14px 12px;gap:9px}.products-page .product-group-name{font-size:14px}.products-page .product-group-count{font-size:9px}}
 @media(max-width:440px){.products-page .product-theme-grid{grid-template-columns:1fr}.products-page .product-subcategory .product-gallery-grid{grid-template-columns:1fr}.products-page .product-subcategory .product-gallery-image{height:190px}}
+
+/* Holybro-inspired product catalogue: category filter + consistent product grid */
+.holybro-style-catalog .catalog-page-heading{padding:48px 0 38px;background:linear-gradient(115deg,#f1f7f9 0%,#fff 72%);border-bottom:1px solid #e1eaee}
+.holybro-style-catalog .catalog-page-heading .breadcrumbs{font-size:11px;color:#8296a0;margin-bottom:20px}
+.holybro-style-catalog .catalog-page-heading .breadcrumbs a{color:#287f98;text-decoration:none}
+.holybro-style-catalog .catalog-page-heading h1{font-size:clamp(30px,4vw,46px);line-height:1.1;color:#12364b;margin:8px 0 12px}
+.holybro-style-catalog .catalog-page-heading p:not(.eyebrow){max-width:680px;color:#627985;font-size:14px;line-height:1.7;margin:0}
+.holybro-style-catalog .catalog-browser{padding:34px 0 70px}
+.holybro-style-catalog .catalog-toolbar{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:22px}
+.holybro-style-catalog .catalog-toolbar h2{font-size:25px;color:#12364b;margin:4px 0 0}
+.holybro-style-catalog .catalog-search{display:flex;flex-direction:column;gap:6px;width:min(340px,40%)}
+.holybro-style-catalog .catalog-search span{font-size:10px;color:#6e8792;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.holybro-style-catalog .catalog-search input{width:100%;border:1px solid #d6e2e7;border-radius:7px;padding:12px 14px;font:inherit;font-size:13px;color:#234657;background:#fff;outline:none}
+.holybro-style-catalog .catalog-search input:focus{border-color:#3194aa;box-shadow:0 0 0 3px rgba(49,148,170,.1)}
+.holybro-style-catalog .catalog-layout{display:grid;grid-template-columns:225px minmax(0,1fr);gap:30px;align-items:start}
+.holybro-style-catalog .catalog-sidebar{position:sticky;top:24px;border:1px solid #e0e8ec;border-radius:9px;background:#fff;padding:18px 14px}
+.holybro-style-catalog .catalog-sidebar h3{font-size:14px;color:#183d51;margin:0 0 13px;padding:0 8px 12px;border-bottom:1px solid #e8eef1}
+.holybro-style-catalog .product-filter-list{display:flex;flex-direction:column;gap:3px}
+.holybro-style-catalog .product-filter-button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:0;border-radius:6px;background:transparent;padding:10px 9px;text-align:left;font:inherit;font-size:12px;color:#536d7a;cursor:pointer;line-height:1.4}
+.holybro-style-catalog .product-filter-button span{font-size:10px;color:#8ba0a9}
+.holybro-style-catalog .product-filter-button:hover{background:#f3f8fa;color:#087f9c}
+.holybro-style-catalog .product-filter-button.is-active{background:#eaf4f7;color:#087f9c;font-weight:750}
+.holybro-style-catalog .product-filter-button.is-active span{color:#087f9c}
+.holybro-style-catalog .catalog-total{border-top:1px solid #e8eef1;margin:14px 0 0;padding:13px 8px 0;font-size:10px;color:#8296a0}
+.holybro-style-catalog .catalog-total strong{color:#24495a}
+.holybro-style-catalog .catalog-results-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid #e3eaee;color:#27495a;font-size:13px;font-weight:750}
+.holybro-style-catalog .catalog-results-head span+span{font-size:10px;color:#8296a0;font-weight:500}
+.holybro-style-catalog .product-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.holybro-style-catalog .product-gallery-card{border-radius:8px;border-color:#e1e8ec;box-shadow:none}
+.holybro-style-catalog .product-gallery-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(12,50,68,.09)}
+.holybro-style-catalog .product-gallery-image{height:190px;background:#f5f8f9}
+.holybro-style-catalog .product-gallery-image img{padding:20px}
+.holybro-style-catalog .product-gallery-info{padding:13px 14px 15px}
+.holybro-style-catalog .product-gallery-info h3{font-size:13px;min-height:36px;margin:6px 0 10px}
+.holybro-style-catalog .product-gallery-info>b{font-size:10px}
+.holybro-style-catalog [data-product-card][hidden]{display:none!important}
+.holybro-style-catalog .catalog-empty{padding:38px 12px;text-align:center;color:#718894;font-size:13px}
+@media(max-width:900px){.holybro-style-catalog .catalog-layout{grid-template-columns:185px minmax(0,1fr);gap:18px}.holybro-style-catalog .product-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.holybro-style-catalog .catalog-page-heading{padding:32px 0 26px}.holybro-style-catalog .catalog-toolbar{align-items:stretch;flex-direction:column;gap:14px}.holybro-style-catalog .catalog-search{width:100%}.holybro-style-catalog .catalog-layout{grid-template-columns:1fr}.holybro-style-catalog .catalog-sidebar{position:static;padding:14px}.holybro-style-catalog .product-filter-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.holybro-style-catalog .product-filter-button{font-size:11px;padding:9px}.holybro-style-catalog .product-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.holybro-style-catalog .product-gallery-image{height:145px}.holybro-style-catalog .product-gallery-info{padding:10px}.holybro-style-catalog .product-gallery-info h3{font-size:12px;min-height:32px}}
+@media(max-width:400px){.holybro-style-catalog .product-gallery-grid{grid-template-columns:1fr}.holybro-style-catalog .product-gallery-image{height:190px}}
