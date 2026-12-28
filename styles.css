@@ -2566,3 +2566,30 @@ input:focus,textarea:focus,select:focus{border-color:var(--dji-blue)}
   .home-page .section-side-copy{margin-top:14px}
   .home-page .home-cta .cta-inner{gap:20px;align-items:flex-start}
 }
+
+
+/* USER REFINEMENT — single-tone homepage headline and compact product specifications */
+.home-page .home-hero h1,
+.home-page .home-hero h1 span{
+  color:#202326;
+}
+.detail-spec-grid{
+  width:100%;
+  max-width:980px;
+}
+.detail-spec-row{
+  grid-template-columns:minmax(125px,.42fr) minmax(0,1fr);
+  gap:10px;
+  padding:11px 14px;
+}
+.detail-spec-row b{
+  text-align:left;
+  font-weight:600;
+}
+@media(max-width:650px){
+  .detail-spec-row{
+    grid-template-columns:minmax(105px,.38fr) minmax(0,1fr);
+    gap:8px;
+    padding:10px 12px;
+  }
+}
