@@ -34,6 +34,32 @@ setMeta('meta[property="og:url"]',"content",canonicalUrl);
 setMeta('meta[name="twitter:title"]',"content",document.title);
 setMeta('meta[name="twitter:description"]',"content",productDescription);
 setMeta('link[rel="canonical"]',"href",canonicalUrl);
+const productStructuredData={
+"@context":"https://schema.org",
+"@type":"Product",
+"name":product.name,
+"description":product.description||productDescription,
+"image":new URL(product.image,window.location.href).href,
+"sku":itemSlug,
+"category":product.category,
+"brand":{"@type":"Brand","name":"Cyber X Robots"},
+"manufacturer":{"@type":"Organization","name":"Cyber X Robots","url":window.location.origin},
+"url":canonicalUrl,
+"additionalProperty":(product.specs||[]).filter(s=>s.value&&!/not specified|family reference/i.test(s.value)).map(s=>({"@type":"PropertyValue","name":s.label,"value":s.value}))
+};
+const breadcrumbStructuredData={
+"@context":"https://schema.org",
+"@type":"BreadcrumbList",
+"itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":window.location.origin+"/"},
+{"@type":"ListItem","position":2,"name":"Products","item":window.location.origin+"/products.html"},
+{"@type":"ListItem","position":3,"name":product.name,"item":canonicalUrl}
+]
+};
+const structuredDataScript=document.createElement("script");
+structuredDataScript.type="application/ld+json";
+structuredDataScript.textContent=JSON.stringify([productStructuredData,breadcrumbStructuredData]);
+document.head.appendChild(structuredDataScript);
 const availabilityNote=product.availability?'<p class="eyebrow product-availability">'+product.availability.toUpperCase()+'</p>':'';
 content.innerHTML='<div class="product-detail-image"><img src="'+product.image+'" alt="'+product.name+'" onerror="this.hidden=true;this.parentElement.classList.add(\'image-missing\')"><span class="product-gallery-fallback">'+product.category.toUpperCase()+'<small>PRODUCT IMAGE</small></span></div><div class="product-detail-copy"><p class="eyebrow">'+product.category.toUpperCase()+'</p>'+availabilityNote+'<h1>'+product.name+'</h1><p>'+product.description+'</p><a class="btn" href="contact.html">Request a Quote ↗</a></div>';
 const verifiedSpecs=(product.specs||[]).filter(s=>s.value&&!/not specified|family reference/i.test(s.value));
