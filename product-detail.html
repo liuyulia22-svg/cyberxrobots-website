@@ -27,4 +27,55 @@ content.innerHTML='<div class="product-detail-image"><img src="'+product.image+'
 const rows=product.specs.length?product.specs.map(s=>'<div class="detail-spec-row"><span>'+s.label+'</span><b>'+s.value+'</b></div>').join(''):'<p class="detail-no-spec">Detailed technical specifications for this model are available on request. Contact our team for the product datasheet, interface details and configuration options.</p>';
 specs.innerHTML='<div class="detail-spec-heading"><p class="eyebrow">TECHNICAL INFORMATION</p><h2>Specifications & Details</h2><p>Specifications shown below are based on available product documentation. Please contact us to confirm the exact hardware revision and project configuration.</p></div><div class="detail-spec-grid">'+rows+'</div><div class="technical-note"><strong>Customization:</strong> OEM/ODM configurations and integration requirements can be discussed with our engineering team. AI flight controllers are hardware platforms; AI algorithms and application software are developed or integrated by the customer unless explicitly specified.</div>';
 }
-</script></body></html>
+</script><script>
+(function () {
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const revealTargets = document.querySelectorAll(
+    ".page-intro > .container, .page-visual-grid, .section-heading, .cards > .card, .content, .home-hero-copy, .hero-panel, .home-product-card, .solutions-heading, .solution-step, .application-list > a, .home-manufacturer-grid, .home-capability-strip, .cta-inner, .product-gallery-card, .product-detail-main, .product-detail-content"
+  );
+
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("motion-ready");
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+    revealTargets.forEach((element, index) => {
+      element.classList.add("reveal-on-scroll");
+      element.style.transitionDelay = (index % 4) * 70 + "ms";
+      observer.observe(element);
+    });
+  }
+
+  if (!reduceMotion && document.body.classList.contains("home-page")) {
+    function makeMarquee(selector) {
+      const source = document.querySelector(selector);
+      if (!source || source.dataset.marqueeReady === "true" || source.children.length < 2) return;
+      const items = Array.from(source.children);
+      const wrapper = document.createElement("div");
+      const track = document.createElement("div");
+      wrapper.className = "auto-marquee";
+      wrapper.setAttribute("aria-label", "Automatically scrolling content. Hover or focus to pause.");
+      track.className = "auto-marquee-track";
+      source.parentNode.insertBefore(wrapper, source);
+      wrapper.appendChild(track);
+      items.forEach(item => track.appendChild(item));
+      items.forEach(item => {
+        const clone = item.cloneNode(true);
+        clone.setAttribute("aria-hidden", "true");
+        clone.querySelectorAll("a, button, input, [tabindex]").forEach(node => node.setAttribute("tabindex", "-1"));
+        track.appendChild(clone);
+      });
+      source.remove();
+      wrapper.dataset.marqueeReady = "true";
+    }
+    makeMarquee(".home-product-grid");
+    makeMarquee(".application-list");
+  }
+})();
+</script>
+</body></html>
