@@ -1769,3 +1769,91 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink);line-h
  .topbar .container>span{font-size:9px}
  .topbar-whatsapp{font-size:9px}
 }
+
+
+/* =========================================================
+   HIGH-CONTRAST COLOR PASS — CYBER X ROBOTS
+   Clear text/background separation across all sections.
+   ========================================================= */
+:root{
+ --navy:#0b1724;
+ --navy-2:#14283a;
+ --blue:#075fae;
+ --blue-strong:#004f98;
+ --cyan:#00a6c7;
+ --ink:#111923;
+ --body:#354252;
+ --muted:#566575;
+ --line:#d5dde5;
+ --soft:#f1f4f7;
+ --white:#ffffff;
+}
+html,body{background:#fff;color:var(--ink)}
+body{color:#111923}
+p,li,.description,.subtitle,.muted{color:#354252}
+small,.caption,.meta{color:#566575}
+h1,h2,h3,h4,h5,h6{color:#111923}
+a{color:#075fae}
+a:hover{color:#003f79}
+button,.btn,.button,.nav-button{background:#075fae;color:#fff;border-color:#075fae}
+button:hover,.btn:hover,.button:hover,.nav-button:hover{background:#004f98;color:#fff;border-color:#004f98}
+.btn-outline{background:#fff;color:#075fae;border:1px solid #075fae}
+.btn-outline:hover{background:#075fae;color:#fff}
+.header{background:#fff;border-bottom:1px solid #dce3e9}
+.nav-links a{color:#263646}
+.nav-links a:hover,.nav-links a.active{color:#075fae}
+.topbar{background:#0b1724;color:#f3f6f9}
+.topbar-whatsapp{color:#fff}
+.page-intro,.catalog-page-heading{background:#edf2f6;color:#111923}
+.page-intro h1,.catalog-page-heading h1{color:#101923}
+.page-intro p:not(.eyebrow),.catalog-page-heading p:not(.eyebrow){color:#354252}
+.eyebrow{color:#075fae}
+.section{background:#fff;color:#111923}
+.section:nth-of-type(even){background:#f4f6f8}
+.section-heading h2,.section-title{color:#111923}
+.section-heading p{color:#354252}
+.card,.product-gallery-card{background:#fff;color:#111923;border-color:#d9e1e8}
+.card h3,.product-gallery-info h3{color:#111923}
+.card p{color:#455363}
+.product-gallery-info>span{color:#536273}
+.product-gallery-info b{color:#075fae}
+.product-gallery-image,.page-visual-grid .media-slot,.media-slot--cover{background:#e9eef2}
+.catalog-sidebar h3{color:#172535}
+.product-filter-button{background:#f1f4f7;color:#263646}
+.product-filter-button:hover{background:#e2ebf3;color:#064f91}
+.product-filter-button.is-active{background:#075fae;color:#fff}
+.catalog-search input{background:#fff;color:#111923;border-color:#b9c6d1}
+.catalog-search input::placeholder{color:#687887}
+.page-visual-copy h2,.page-visual-copy p:not(.eyebrow){color:#111923}
+.page-visual-copy p:not(.eyebrow){color:#354252}
+.product-detail-hero{background:#edf2f6;color:#111923}
+.product-detail-copy h1{color:#111923}
+.product-detail-copy p{color:#354252}
+.product-detail-spec-section{background:#fff;color:#111923}
+.product-detail-spec-section h2{color:#111923}
+.product-detail-spec-section td,.product-detail-spec-section th{color:#263646;border-color:#d9e1e8}
+.cta,.home-solutions,.home-cta{background:#0b1724;color:#fff}
+.cta h2,.home-solutions h2,.home-cta h2,.cta h3,.home-solutions h3{color:#fff}
+.cta p,.home-solutions p,.home-cta p,.cta li,.home-solutions li{color:#d4dee7}
+.cta a,.home-solutions a,.home-cta a{color:#8fd8f1}
+.cta .btn,.home-solutions .btn,.home-cta .btn{background:#0879c9;color:#fff;border-color:#0879c9}
+.footer{background:#08121c;color:#fff}
+.footer h3,.footer h4{color:#fff}
+.footer p,.footer a,.footer-bottom{color:#c3ced8}
+.footer a:hover{color:#fff}
+.home-hero{background:#eaf0f4;color:#111923}
+.home-hero h1,.home-hero h2,.home-hero h3{color:#101923}
+.home-hero p{color:#354252}
+.home-product-card{background:#fff;color:#111923;border:1px solid #dce3e9}
+.home-product-card h3{color:#111923}
+.home-product-card p{color:#455363}
+.breadcrumbs{color:#536273}
+.breadcrumbs a{color:#075fae}
+input,textarea,select{background:#fff;color:#111923;border-color:#b9c6d1}
+input::placeholder,textarea::placeholder{color:#687887}
+:focus-visible{outline:3px solid #00a6c7;outline-offset:3px}
+@media(max-width:760px){
+ .nav-links{background:#fff}
+ .nav-links a{color:#263646}
+ .nav-links a.active{color:#075fae}
+}
