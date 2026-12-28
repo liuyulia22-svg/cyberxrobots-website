@@ -1908,3 +1908,105 @@ input::placeholder,textarea::placeholder{color:#687887}
  .home-page .application-list a{grid-template-columns:34px minmax(0,1fr) 22px;gap:10px}
  .home-page .application-list strong{font-size:16px}
 }
+
+
+/* ACCESSIBLE CONTRAST FIX — dark blue gradients must never carry dark text */
+.page-intro,
+.page-intro *{
+  color:#f4f8fb;
+}
+.page-intro h1,
+.page-intro h2,
+.page-intro h3,
+.page-intro h4,
+.page-intro strong{
+  color:#ffffff;
+}
+.page-intro p:not(.eyebrow),
+.page-intro li,
+.page-intro .description,
+.page-intro .subtitle{
+  color:#dce8ef;
+}
+.page-intro .eyebrow,
+.page-intro .breadcrumbs,
+.page-intro .breadcrumbs a{
+  color:#8ed8e5;
+}
+.page-intro a:not(.btn):not(.button){
+  color:#9be5f0;
+}
+.page-intro .btn,
+.page-intro .button{
+  color:#ffffff;
+}
+.home-page .home-solutions,
+.home-page .home-cta,
+.home-page .cta,
+.home-page .home-about,
+.payload-section,
+.image-bg{
+  color:#f4f8fb;
+}
+.home-page .home-solutions h1,
+.home-page .home-solutions h2,
+.home-page .home-solutions h3,
+.home-page .home-solutions h4,
+.home-page .home-cta h1,
+.home-page .home-cta h2,
+.home-page .home-cta h3,
+.home-page .home-cta h4,
+.home-page .cta h1,
+.home-page .cta h2,
+.home-page .cta h3,
+.home-page .cta h4,
+.home-page .home-about h1,
+.home-page .home-about h2,
+.home-page .home-about h3,
+.home-page .home-about h4,
+.payload-section h1,
+.payload-section h2,
+.payload-section h3,
+.payload-section h4,
+.image-bg h1,
+.image-bg h2,
+.image-bg h3,
+.image-bg h4{
+  color:#ffffff;
+}
+.home-page .home-solutions p,
+.home-page .home-cta p,
+.home-page .cta p,
+.home-page .home-about p,
+.payload-section p,
+.image-bg p{
+  color:#dce8ef;
+}
+.home-page .home-solutions .eyebrow,
+.home-page .home-cta .eyebrow,
+.home-page .cta .eyebrow,
+.home-page .home-about .eyebrow,
+.payload-section .eyebrow,
+.image-bg .eyebrow{
+  color:#8ed8e5;
+}
+/* Light blue gradients keep dark, high-contrast text */
+.home-page .home-hero,
+.products-page .products-hero,
+.products-page .catalog-page-heading{
+  color:#111923;
+}
+.home-page .home-hero h1,
+.home-page .home-hero h2,
+.home-page .home-hero h3,
+.products-page .products-hero h1,
+.products-page .products-hero h2,
+.products-page .catalog-page-heading h1,
+.products-page .catalog-page-heading h2{
+  color:#111923;
+}
+.home-page .home-hero p,
+.products-page .products-hero p,
+.products-page .catalog-page-heading p{
+  color:#354252;
+}
